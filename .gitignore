@@ -1,0 +1,13 @@
+# Eclipse workspace state and local server configuration
+/.metadata/
+/Servers/
+
+# Generated Java build output
+**/build/
+**/bin/
+**/target/
+*.class
+
+# Operating system files
+.DS_Store
+Thumbs.db
