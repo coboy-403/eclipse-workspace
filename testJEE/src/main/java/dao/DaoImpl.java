@@ -86,20 +86,14 @@ public class DaoImpl implements IDao {
 			    	st.setFirstNameStudent(rs.getString("FIRST_NAME_STUDENT"));
 			    	st.setLastNameStudent(rs.getString("LAST_NAME_STUDENT"));
 			    	st.setDateBirthStudent(rs.getDate("DATE_BIRTH_STUDENT"));
-			    	
 			    }
-				
 			    ps.close();
-
-			
-			
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 			
 		}
 		return st;
-
 	}
 
 	@Override
@@ -140,8 +134,5 @@ public class DaoImpl implements IDao {
 			e.printStackTrace();
 		}
 		
-
-		
 	}
-
 }
