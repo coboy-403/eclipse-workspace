@@ -1,11 +1,13 @@
 # eclipse-workspace
 
-This repository contains two Java web development projects from an Eclipse workspace.
+This repository contains Java web development projects from an Eclipse workspace.
 
 ## Projects
 
 - **`index.jsp`** — a student management web application organized into DAO, service, and servlet layers, with a JSP interface.
 - **`testJEE`** — a smaller Java/JDBC practice project containing student and DAO classes.
+
+- **TP2_Gestion_Scolaire** — a school management application with student, teacher, subject and bulletin features.
 
 ## Technology
 

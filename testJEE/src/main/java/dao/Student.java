@@ -2,58 +2,30 @@ package dao;
 
 import java.sql.Date;
 
-
 public class Student {
-	
-	private int idStudent;
-	private String firstNameStudent;
-	private String lastNameStudent;
-	private Date dateBirthStudent;
-	
-	
-	
-	public Student(String firstNameStudent, String lastNameStudent, Date dateBirthStudent) {
-		super();
-		this.firstNameStudent = firstNameStudent;
-		this.lastNameStudent = lastNameStudent;
-		this.dateBirthStudent = dateBirthStudent;
-	}
-	public Student() {
-		super();
-		// TODO Auto-generated constructor stub
-	}
-	public int getIdStudent() {
-		return idStudent;
-	}
-	public void setIdStudent(int idStudent) {
-		this.idStudent = idStudent;
-	}
-	public String getFirstNameStudent() {
-		return firstNameStudent;
-	}
-	public void setFirstNameStudent(String firstNameStudent) {
-		this.firstNameStudent = firstNameStudent;
-	}
-	public String getLastNameStudent() {
-		return lastNameStudent;
-	}
-	public void setLastNameStudent(String lastNameStudent) {
-		this.lastNameStudent = lastNameStudent;
-	}
-	public Date getDateBirthStudent() {
-		return dateBirthStudent;
-	}
-	public void setDateBirthStudent(Date dateBirthStudent) {
-		this.dateBirthStudent = dateBirthStudent;
-	}
-	@Override
-	public String toString() {
-		return "Student [idStudent=" + idStudent + ", firstNameStudent=" + firstNameStudent + ", lastNameStudent="
-				+ lastNameStudent + ", dateBirthStudent=" + dateBirthStudent + "]";
-	}
-	
-	
-	
-	
+    private int id;
+    private String firstname;
+    private String lastname;
+    private Date datebirth;
 
+    public Student() {
+    }
+
+    public Student(String firstname, String lastname, Date datebirth) {
+        this.firstname = firstname;
+        this.lastname = lastname;
+        this.datebirth = datebirth;
+    }
+
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
+
+    public String getFirstname() { return firstname; }
+    public void setFirstname(String firstname) { this.firstname = firstname; }
+
+    public String getLastname() { return lastname; }
+    public void setLastname(String lastname) { this.lastname = lastname; }
+
+    public Date getDatebirth() { return datebirth; }
+    public void setDatebirth(Date datebirth) { this.datebirth = datebirth; }
 }
