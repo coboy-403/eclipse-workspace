@@ -1,5 +1,4 @@
 package servlet;
-
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.sql.Date;
@@ -9,18 +8,13 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-
 import dao.DaoImpl;
 import dao.IDao;
 import dao.Student;
-
 @WebServlet("/students")
 public class StudentListServlet extends HttpServlet {
-
     private static final long serialVersionUID = 1L;
-
     private final IDao dao = new DaoImpl();
-
     private String escapeHtml(String value) {
         if (value == null) {
             return "";
@@ -31,20 +25,17 @@ public class StudentListServlet extends HttpServlet {
                     .replace("\"", "&quot;")
                     .replace("'", "&#39;");
     }
-
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
         req.setCharacterEncoding("UTF-8");
         resp.setContentType("text/html; charset=UTF-8");
-
         List<Student> students = null;
         try {
             students = dao.getAllStudent();
         } catch (Exception e) {
             e.printStackTrace();
         }
-
         try (PrintWriter out = resp.getWriter()) {
             out.println("<!DOCTYPE html><html lang='fr'><head><meta charset='UTF-8'><title>Students</title>");
             out.println("<style>");
@@ -55,7 +46,6 @@ public class StudentListServlet extends HttpServlet {
             out.println("input,button{padding:7px 10px;}");
             out.println("</style></head><body>");
             out.println("<h1>Liste des étudiants (Servlet)</h1>");
-
             out.println("<form method='post' action='" + req.getContextPath() + "/students' style='margin-bottom:16px;'>");
             out.println("<input type='hidden' name='action' value='add'>");
             out.println("<input type='text' name='firstname' placeholder='Prénom' required> ");
@@ -63,7 +53,6 @@ public class StudentListServlet extends HttpServlet {
             out.println("<input type='date' name='datebirth' required> ");
             out.println("<button type='submit'>Ajouter</button>");
             out.println("</form>");
-
             out.println("<table><thead><tr><th>ID</th><th>Prénom</th><th>Nom</th><th>Date naissance</th><th>Action</th></tr></thead><tbody>");
             if (students != null && !students.isEmpty()) {
                 for (Student s : students) {
@@ -86,13 +75,11 @@ public class StudentListServlet extends HttpServlet {
             out.println("</tbody></table></body></html>");
         }
     }
-
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
         req.setCharacterEncoding("UTF-8");
         String action = req.getParameter("action");
-
         try {
             if ("delete".equals(action)) {
                 String idParam = req.getParameter("id");
@@ -103,7 +90,6 @@ public class StudentListServlet extends HttpServlet {
                 String firstname = req.getParameter("firstname");
                 String lastname = req.getParameter("lastname");
                 String datebirthParam = req.getParameter("datebirth");
-
                 if (firstname != null && lastname != null && datebirthParam != null && !datebirthParam.trim().isEmpty()) {
                     Student s = new Student();
                     s.setFirstname(firstname.trim());
@@ -115,7 +101,6 @@ public class StudentListServlet extends HttpServlet {
         } catch (Exception e) {
             e.printStackTrace();
         }
-
         resp.sendRedirect(req.getContextPath() + "/students");
     }
 }
